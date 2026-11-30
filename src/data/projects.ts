@@ -68,7 +68,7 @@ export const demos: Demo[] = [
       en: 'A digital restaurant notification system that replaces traditional pagers with QR codes and real-time web push notifications. Staff can manage customer waiting queues, generate QR codes, and notify customers when their orders or requests are ready.',
       fr: 'Une solution de notification digitale pour restaurants qui remplace les bippers traditionnels par des QR codes et des notifications push en temps réel. Le personnel peut gérer les files d’attente, générer des QR codes et informer les clients lorsque leurs commandes ou demandes sont prêtes.',
     },
-    url: 'https://bippers.projectsymd.com',
+    url: 'https://fastbip.projectsymd.com',
     tags: ['ASP.NET Core', 'React', 'TypeScript', 'PWA', 'Web Push', 'Docker'],
     status: 'testing',
     embeddable: true,
@@ -84,7 +84,7 @@ export const demos: Demo[] = [
     url: 'https://reporting.projectsymd.com',
     tags: ['React', 'TypeScript', 'SQL Server', 'Docker'],
     status: 'production',
-    embeddable: false,
+    embeddable: true,
     thumbnail: '/thumbnails/azul-reporting.svg',
   }, 
   
