@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#E6E8EA" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#121315"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+
+  <rect x="40" y="40" width="720" height="64" rx="4" fill="#1A1C1E" stroke="#2E3235"/>
+  <text x="62" y="70" font-family="monospace" font-size="10" letter-spacing="2.5" fill="#5F6368">PULSE / JOBS</text>
+  <text x="62" y="90" font-family="monospace" font-size="17" fill="#E6E8EA">Queue inspector</text>
+  <rect x="612" y="58" width="126" height="28" rx="3" fill="#B6FF3B"/>
+  <text x="634" y="77" font-family="monospace" font-size="11" letter-spacing="1.5" fill="#0B0C0D">RUN ALL</text>
+
+  <g>
+    <rect x="40" y="124" width="720" height="74" rx="4" fill="#1A1C1E" stroke="#2E3235"/>
+    <g fill="#B6FF3B">
+      <circle cx="70" cy="152" r="3"/><circle cx="78" cy="152" r="3"/><circle cx="86" cy="152" r="3"/>
+      <circle cx="94" cy="152" r="3"/><circle cx="102" cy="152" r="3"/><circle cx="110" cy="152" r="3"/>
+      <circle cx="118" cy="152" r="3"/><circle cx="126" cy="152" r="3"/>
+    </g>
+    <g fill="#24272A">
+      <circle cx="134" cy="152" r="3"/><circle cx="142" cy="152" r="3"/>
+    </g>
+    <text x="70" y="178" font-family="monospace" font-size="12" fill="#E6E8EA">reindex-products</text>
+    <text x="600" y="178" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#9AA0A6">1.2s · worker-02</text>
+    <circle cx="716" cy="161" r="4" fill="#B6FF3B"/>
+  </g>
+
+  <g>
+    <rect x="40" y="212" width="720" height="74" rx="4" fill="#1A1C1E" stroke="#2E3235"/>
+    <g fill="#B6FF3B">
+      <circle cx="70" cy="240" r="3"/><circle cx="78" cy="240" r="3"/><circle cx="86" cy="240" r="3"/>
+      <circle cx="94" cy="240" r="3"/><circle cx="102" cy="240" r="3"/>
+    </g>
+    <g fill="#24272A">
+      <circle cx="110" cy="240" r="3"/><circle cx="118" cy="240" r="3"/><circle cx="126" cy="240" r="3"/>
+      <circle cx="134" cy="240" r="3"/><circle cx="142" cy="240" r="3"/>
+    </g>
+    <text x="70" y="266" font-family="monospace" font-size="12" fill="#E6E8EA">send-invoice-batch</text>
+    <text x="600" y="266" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#9AA0A6">0.6s · worker-01</text>
+    <circle cx="716" cy="249" r="4" fill="#FFB020"/>
+  </g>
+
+  <g>
+    <rect x="40" y="300" width="720" height="74" rx="4" fill="#1A1C1E" stroke="#2E3235"/>
+    <g fill="#24272A">
+      <circle cx="70" cy="328" r="3"/><circle cx="78" cy="328" r="3"/><circle cx="86" cy="328" r="3"/>
+      <circle cx="94" cy="328" r="3"/><circle cx="102" cy="328" r="3"/><circle cx="110" cy="328" r="3"/>
+      <circle cx="118" cy="328" r="3"/><circle cx="126" cy="328" r="3"/><circle cx="134" cy="328" r="3"/>
+      <circle cx="142" cy="328" r="3"/>
+    </g>
+    <text x="70" y="354" font-family="monospace" font-size="12" fill="#9AA0A6">cleanup-sessions</text>
+    <text x="600" y="354" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#5F6368">queued · —</text>
+    <circle cx="716" cy="337" r="4" fill="#5F6368"/>
+  </g>
+
+  <g font-family="monospace" font-size="10" letter-spacing="2" fill="#5F6368">
+    <text x="40" y="412">3 JOBS</text>
+    <text x="600" y="412">UPTIME 99.9%</text>
+  </g>
+</svg>

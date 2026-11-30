@@ -1,0 +1,19 @@
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        # Optional: set in .env or the shell before `docker compose up -d --build`
+        VITE_CONTACT_ENDPOINT: ${VITE_CONTACT_ENDPOINT:-}
+    image: yamid-portfolio:latest
+    container_name: yamid-portfolio
+    restart: unless-stopped
+    ports:
+      # Host : container — put your TLS reverse proxy in front of 8080.
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

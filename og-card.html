@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG card — welcome</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+      :root {
+        --bg: #0b0c0d;
+        --surface: #121315;
+        --line: #2e3235;
+        --fg: #e6e8ea;
+        --fg-2: #9aa0a6;
+        --fg-3: #5f6368;
+        --accent: #b6ff3b;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      body {
+        position: relative;
+        color: var(--fg);
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(230, 232, 234, 0.08) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .glow {
+        position: absolute;
+        right: -160px;
+        top: -300px;
+        width: 820px;
+        height: 820px;
+        background: radial-gradient(circle, rgba(182, 255, 59, 0.2), rgba(182, 255, 59, 0.04) 46%, transparent 70%);
+        filter: blur(24px);
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, transparent 40%, var(--bg) 118%);
+      }
+
+      .frame {
+        position: absolute;
+        inset: 34px;
+        border: 1px solid var(--line);
+      }
+
+      .corner {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-color: rgba(182, 255, 59, 0.7);
+        border-style: solid;
+        border-width: 0;
+      }
+      .corner.tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+      .corner.tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+      .corner.bl { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+      .corner.br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+
+      .content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 68px 78px 62px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--fg-2);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid rgba(182, 255, 59, 0.28);
+        background: rgba(182, 255, 59, 0.08);
+        color: var(--accent);
+        padding: 7px 11px;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgba(182, 255, 59, 0.7);
+      }
+
+      .name {
+        margin-top: 44px;
+      }
+
+      .role {
+        margin-top: 22px;
+        font-family: 'DotGothic16', 'JetBrains Mono', monospace;
+        font-size: 30px;
+        letter-spacing: 0.04em;
+        color: var(--fg);
+      }
+
+      .lede {
+        margin-top: 10px;
+        max-width: 680px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--fg-2);
+      }
+
+      .stats {
+        margin-top: 34px;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+
+      .stat strong {
+        display: block;
+        font-family: 'DotGothic16', 'JetBrains Mono', monospace;
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        line-height: 1;
+        text-shadow: 0 0 18px rgba(182, 255, 59, 0.35);
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 6px;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--fg-2);
+      }
+
+      .sep {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--fg-3);
+        display: block;
+      }
+
+      .foot {
+        margin-top: auto;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--fg-2);
+      }
+
+      .foot strong {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .rule {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .rule i {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--fg-3);
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="glow"></div>
+    <div class="vignette"></div>
+    <div class="frame">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+    </div>
+
+    <div class="content">
+      <div class="top">
+        <span class="badge"><span class="dot"></span> Open to work</span>
+        <span>Portfolio / 2026</span>
+      </div>
+
+      <div class="name" id="name"></div>
+
+      <div class="role">FULL STACK ENGINEER</div>
+      <div class="lede">
+        Fast, durable web products — from the first commit to the container that runs them.
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>6+</strong><span>Years shipping</span></div>
+        <span class="sep"></span>
+        <div class="stat"><strong>24</strong><span>Projects delivered</span></div>
+        <span class="sep"></span>
+        <div class="stat"><strong>99.9%</strong><span>Uptime</span></div>
+      </div>
+
+      <div class="foot">
+        <span><strong>EN · FR</strong></span>
+        <span class="rule"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>React · TypeScript · Docker</span>
+        <span>Dot matrix · 5 × 7</span>
+      </div>
+    </div>
+
+    <script>
+      const glyphs = {
+        C: '01110 10001 10000 10000 10000 10001 01110',
+        E: '11111 10000 10000 11110 10000 10000 11111',
+        L: '10000 10000 10000 10000 10000 10000 11111',
+        M: '10001 11011 10101 10101 10001 10001 10001',
+        O: '01110 10001 10001 10001 10001 10001 01110',
+        W: '10001 10001 10001 10101 10101 10101 01010',
+      }
+      const text = 'WELCOME'
+      const cell = 23
+      const gap = 0.34
+      const radius = (cell * (1 - gap)) / 2
+      const columns = text.length * 6 - 1
+      const width = columns * cell
+      const height = 7 * cell
+
+      const ns = 'http://www.w3.org/2000/svg'
+      const svg = document.createElementNS(ns, 'svg')
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
+      svg.setAttribute('width', width)
+      svg.setAttribute('height', height)
+      svg.style.filter = 'drop-shadow(0 0 12px rgba(182,255,59,0.35))'
+
+      const offPath = document.createElementNS(ns, 'path')
+      let off = ''
+      const lit = document.createElementNS(ns, 'path')
+      let litD = ''
+
+      ;[...text].forEach((char, index) => {
+        const rows = glyphs[char].split(' ')
+        const origin = index * 6
+        rows.forEach((row, y) => {
+          ;[...row].forEach((value, x) => {
+            const cx = (origin + x + 0.5) * cell
+            const cy = (y + 0.5) * cell
+            const cellPath = `M${cx - radius} ${cy}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`
+            off += cellPath
+            if (value === '1') litD += cellPath
+          })
+        })
+      })
+
+      offPath.setAttribute('d', off)
+      offPath.setAttribute('fill', 'rgba(230,232,234,0.09)')
+      lit.setAttribute('d', litD)
+      lit.setAttribute('fill', '#B6FF3B')
+
+      svg.append(offPath, lit)
+      document.getElementById('name').append(svg)
+    </script>
+  </body>
+</html>

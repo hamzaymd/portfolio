@@ -1,0 +1,466 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/dotgothic16/latin-400.css';
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/*  Dark is the default; light is opt-in via [data-theme="light"].     */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0c0d;
+  --surface-1: #121315;
+  --surface-2: #1a1c1e;
+  --surface-3: #24272a;
+  --line: #2e3235;
+  --line-strong: #3c4145;
+
+  --fg: #e6e8ea;
+  --fg-2: #9aa0a6;
+  --fg-3: #5f6368;
+
+  --accent: #b6ff3b;
+  --accent-ink: #0b0c0d;
+  --accent-soft: rgba(182, 255, 59, 0.1);
+  --accent-glow: rgba(182, 255, 59, 0.35);
+  --amber: #ffb020;
+  --amber-soft: rgba(255, 176, 32, 0.12);
+
+  --dot-off: rgba(230, 232, 234, 0.09);
+  --grid-dot: rgba(230, 232, 234, 0.07);
+  --scanline: rgba(255, 255, 255, 0.035);
+  --receipt: #121315;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f2f3f1;
+  --surface-1: #fbfcfa;
+  --surface-2: #f4f5f2;
+  --surface-3: #e9ebe5;
+  --line: #d9dcd5;
+  --line-strong: #c2c6bd;
+
+  --fg: #101210;
+  --fg-2: #4e544f;
+  --fg-3: #6f756e;
+
+  /* Darkened lime so accent text keeps AA contrast on the off-white bg. */
+  --accent: #4e7900;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(78, 121, 0, 0.1);
+  --accent-glow: rgba(78, 121, 0, 0.22);
+  --amber: #8a5a00;
+  --amber-soft: rgba(138, 90, 0, 0.12);
+
+  --dot-off: rgba(16, 18, 16, 0.12);
+  --grid-dot: rgba(16, 18, 16, 0.1);
+  --scanline: rgba(16, 18, 16, 0.05);
+  --receipt: #fbfcfa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-glow: var(--accent-glow);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+
+  --font-display: 'DotGothic16', 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-panel: 3px;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-ligatures: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'DotGothic16', 'JetBrains Mono Variable', ui-monospace, monospace;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-3);
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--line-strong);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layout primitives                                                  */
+/* ------------------------------------------------------------------ */
+
+.shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 4vw, 2.75rem);
+}
+
+.section {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  scroll-margin-top: 4.5rem;
+}
+
+.label {
+  font-family: var(--font-mono, 'JetBrains Mono Variable', monospace);
+  font-size: 0.625rem;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.meta {
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dot surfaces                                                       */
+/* ------------------------------------------------------------------ */
+
+.dot-grid-bg {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+
+.dot-grid-sm {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.dot-divider {
+  height: 3px;
+  width: 100%;
+  background-image: radial-gradient(var(--line-strong) 1.5px, transparent 1.5px);
+  background-size: 9px 3px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.ticker-track {
+  animation: ticker-scroll var(--ticker-duration, 26s) linear infinite;
+  will-change: transform;
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--scanline) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.group:hover .scanlines,
+.group:focus-within .scanlines {
+  opacity: 1;
+}
+
+/* A dot field that fades toward the bottom, used behind cards. */
+.dot-fade {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 78%);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Buttons & controls                                                 */
+/* ------------------------------------------------------------------ */
+
+.btn-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 6px 6px;
+  background-position: 0 0;
+  opacity: 0.14;
+  transition:
+    background-position 380ms ease,
+    opacity 240ms ease;
+}
+
+.group\/btn:hover .btn-dots {
+  background-position: 3px 3px;
+  opacity: 0.26;
+}
+
+.switch-knob {
+  transition:
+    left 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* Receipt / terminal paper */
+.receipt-sheet {
+  background-color: var(--receipt);
+  background-image: radial-gradient(var(--grid-dot) 0.75px, transparent 0.75px);
+  background-size: 10px 10px;
+}
+
+.receipt-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 12px;
+  background:
+    linear-gradient(-45deg, transparent 8px, var(--receipt) 8px) 0 0 / 16px 16px repeat-x,
+    linear-gradient(45deg, transparent 8px, var(--receipt) 8px) 8px 0 / 16px 16px repeat-x;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Animation                                                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes dot-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dot-reveal {
+  animation: dot-reveal 380ms ease-out both;
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.led-pulse {
+  animation: led-pulse 2s ease-in-out infinite;
+}
+
+@keyframes loader-wave {
+  0%,
+  70%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.75);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.loader-dot {
+  animation: loader-wave 1.15s ease-in-out infinite;
+}
+
+@keyframes flicker-on {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  22% {
+    opacity: 0.12;
+  }
+  34% {
+    opacity: 0.9;
+  }
+  38% {
+    opacity: 0.35;
+  }
+  52% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.flicker-on {
+  animation: flicker-on 480ms steps(1, end) both;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.soft-pulse {
+  animation: soft-pulse 3.2s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                     */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .dot-reveal,
+  .loader-dot,
+  .led-pulse,
+  .soft-pulse,
+  .flicker-on {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Small screens: lower dot density, cheaper effects                  */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 767px) {
+  .dot-grid-bg {
+    background-size: 18px 18px;
+  }
+
+  .dot-grid-sm {
+    background-size: 11px 11px;
+  }
+
+  .scanlines {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .btn-dots {
+    opacity: 0.1;
+  }
+}

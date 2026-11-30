@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yamid — Full Stack Engineer</title>
+    <meta
+      name="description"
+      content="Yamid is a full stack engineer building fast, durable web products with React, TypeScript, Node and Docker. Live demos, production sites and selected work."
+    />
+    <meta name="author" content="Yamid" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://yamid.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0B0C0D" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F2F3F1" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Portfolio — Full Stack Engineer" />
+    <meta property="og:title" content="Welcome — Full Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Fast, durable web products — from the first commit to the container that runs them."
+    />
+    <meta property="og:url" content="https://yamid.dev/" />
+    <meta property="og:image" content="https://yamid.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Welcome — full stack engineer, rendered on a dot matrix display"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Welcome — Full Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="Fast, durable web products — from the first commit to the container that runs them."
+    />
+    <meta name="twitter:image" content="https://yamid.dev/og.png" />
+
+    <script>
+      // Apply the saved theme and language before first paint to avoid a flash.
+      try {
+        var stored = localStorage.getItem('portfolio-theme')
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored
+          document.documentElement.style.colorScheme = stored
+        }
+        var language = localStorage.getItem('portfolio-language')
+        if (language !== 'en' && language !== 'fr') {
+          language = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'
+        }
+        document.documentElement.lang = language
+      } catch (error) {
+        /* storage unavailable */
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yamid",
+        "jobTitle": "Full Stack Engineer",
+        "url": "https://yamid.dev/",
+        "email": "mailto:hello@yamid.dev",
+        "sameAs": ["https://github.com/yamid", "https://linkedin.com/in/yamid"],
+        "knowsLanguage": ["English", "French"],
+        "knowsAbout": ["React", "TypeScript", "Node.js", "PostgreSQL", "Docker", "Nginx"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: monospace; padding: 2rem; color: #e6e8ea; background: #0b0c0d">
+        This portfolio needs JavaScript to run. You can reach me directly at hello@yamid.dev.<br />
+        Ce portfolio nécessite JavaScript. Vous pouvez m’écrire à hello@yamid.dev.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
